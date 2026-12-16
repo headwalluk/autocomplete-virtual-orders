@@ -9,6 +9,7 @@ Work through these in order:
 3. **Is every product ticked Virtual?** Open each product in the order and check the **Virtual** box in the product data panel. For a variable product, it is the variation's **Virtual** box that counts.
 4. **Does every line item still have a product?** If a product was deleted after the order was placed, the plugin can't tell whether it was virtual, so it leaves the order alone.
 5. **Is custom code overriding the decision?** Search your theme and plugins for `acvo_should_autocomplete_order` and `acvo_order_is_all_virtual`.
+6. **Did WooCommerce fail to save the order?** Check **WooCommerce → Status → Logs** for a "Could not move order" error from the `autocomplete-virtual-orders` source. WooCommerce logs the cause separately and adds a note to the order.
 
 ## An order was moved to a status I didn't expect
 

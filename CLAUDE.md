@@ -42,7 +42,9 @@ which fires on any entry into Processing:
    non-string or unregistered status. `WC_Order::set_status()` silently swaps an unknown status
    for `pending`, which would send a paid order back to Pending payment
 5. If the order isn't already in the target status: `update_status()` with the order note, then
-   `acvo_order_autocompleted`
+   `acvo_order_autocompleted`, or `log_error()` when the change wasn't saved.
+   `update_status()` returns true on a failed save before WooCommerce 11.2.2, so
+   `has_left_status()` re-reads the order
 
 No recursion: the order leaves Processing.
 
@@ -80,7 +82,8 @@ docblocks.
 
 These paths change the status of paid orders, which sends the customer's completion email:
 
-- `Plugin::maybe_complete_virtual_order()`, `order_is_all_virtual()` and `get_target_status()`
+- `Plugin::maybe_complete_virtual_order()`, `order_is_all_virtual()`, `has_left_status()` and
+  `get_target_status()`
 
 ## Testing
 

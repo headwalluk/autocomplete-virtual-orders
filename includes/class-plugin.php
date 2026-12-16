@@ -117,7 +117,8 @@ class Plugin {
 				$target_status = $this->get_target_status( $order );
 
 				if ( ! $order->has_status( $target_status ) ) {
-					$order->update_status(
+					$previous_status = $order->get_status();
+					$is_updated      = $order->update_status(
 						$target_status,
 						sprintf(
 							/* translators: Order note added when WooCommerce moves an order to its Completed status. %s is the plugin name, not translated. */
@@ -126,21 +127,42 @@ class Plugin {
 						)
 					);
 
-					/**
-					 * Fires after an order has been auto-completed by this plugin.
-					 *
-					 * Use this to trigger custom side effects — bespoke emails,
-					 * external fulfilment notifications, logging, etc.
-					 *
-					 * @since 1.0.0
-					 *
-					 * @param WC_Order $order         The order that was completed.
-					 * @param string   $target_status The status the order was moved to.
-					 */
-					do_action( 'acvo_order_autocompleted', $order, $target_status );
+					// Before 11.2.2, update_status() returns true even when the save failed.
+					if ( $is_updated && $this->has_left_status( $order->get_id(), $previous_status ) ) {
+						/**
+						 * Fires after an order has been auto-completed by this plugin.
+						 *
+						 * Use this to trigger custom side effects — bespoke emails,
+						 * external fulfilment notifications, logging, etc.
+						 *
+						 * @since 1.0.0
+						 * @since 1.3.0 Doesn't fire when WooCommerce fails to save the status change.
+						 *
+						 * @param WC_Order $order         The order that was completed.
+						 * @param string   $target_status The status the order was moved to.
+						 */
+						do_action( 'acvo_order_autocompleted', $order, $target_status );
+					} else {
+						log_error( sprintf( 'Could not move order #%d to "%s": WooCommerce failed to save the status change.', $order->get_id(), $target_status ) );
+					}
 				}
 			}
 		}
+	}
+
+	/**
+	 * Check that the stored order is no longer in a status.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param int    $order_id        Order ID.
+	 * @param string $previous_status Bare status slug the order should have left.
+	 * @return bool True if the order exists and is stored with a different status.
+	 */
+	private function has_left_status( int $order_id, string $previous_status ): bool {
+		$stored_order = wc_get_order( $order_id );
+
+		return $stored_order instanceof WC_Order && ! $stored_order->has_status( $previous_status );
 	}
 
 	/**

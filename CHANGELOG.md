@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`acvo_order_autocompleted` fired even when WooCommerce failed to save the status change,** so an integration could be told an order was completed while it was still in Processing. The action now fires only when the change succeeds; a failure is written to the WooCommerce log. Introduced in 1.0.0.
+
 ## [1.2.0] - 2026-11-12
 
 ### Changed

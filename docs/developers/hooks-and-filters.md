@@ -96,6 +96,8 @@ add_filter( 'acvo_updater_enabled', '__return_false' );
 
 Fires after this plugin has changed an order's status. It does not fire for orders that were left alone, or that were already in the target status.
 
+Since 1.3.0 it also does not fire when WooCommerce fails to save the status change. The plugin writes an error to the WooCommerce log instead.
+
 **Parameters:**
 - `WC_Order $order` — The order that was completed
 - `string $target_status` — The status the order was moved to, without the `wc-` prefix
