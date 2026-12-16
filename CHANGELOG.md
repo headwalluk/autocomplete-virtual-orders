@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
 ### Fixed
 
 - **`acvo_order_autocompleted` fired even when WooCommerce failed to save the status change,** so an integration could be told an order was completed while it was still in Processing. The action now fires only when the change succeeds; a failure is written to the WooCommerce log. Introduced in 1.0.0.
@@ -93,7 +95,8 @@ First public release.
   translations.
 - Documentation: `docs/installation.md` and `docs/hooks.md`.
 
-[Unreleased]: https://github.com/headwalluk/autocomplete-virtual-orders/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/headwalluk/autocomplete-virtual-orders/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/headwalluk/autocomplete-virtual-orders/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/headwalluk/autocomplete-virtual-orders/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/headwalluk/autocomplete-virtual-orders/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/headwalluk/autocomplete-virtual-orders/releases/tag/v1.0.0

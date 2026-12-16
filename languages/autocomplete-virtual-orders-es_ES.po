@@ -1,46 +1,52 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-16T20:17:38+00:00\n"
+"POT-Creation-Date: 2026-09-25T05:40:34+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Autocomplete Virtual Orders 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/autocomplete-virtual-orders\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-25T05:40:34+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language: es_ES\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: autocomplete-virtual-orders\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: autocomplete-virtual-orders.php
+#: autocomplete-virtual-orders.php:3
 msgid "Autocomplete Virtual Orders"
 msgstr "Autocomplete Virtual Orders"
 
+#. Plugin URI of the plugin
+#: autocomplete-virtual-orders.php:4
+msgid "https://headwall-hosting.com/plugins/autocomplete-virtual-orders/"
+msgstr "https://headwall-hosting.com/plugins/autocomplete-virtual-orders/"
+
 #. Description of the plugin
-#: autocomplete-virtual-orders.php
+#: autocomplete-virtual-orders.php:5
 msgid "Automatically completes WooCommerce orders that contain only virtual items (nothing to ship) when they reach Processing."
 msgstr "Finaliza automáticamente los pedidos de WooCommerce que solo contienen artículos virtuales (sin productos que enviar) cuando pasan al estado «En tramitación»."
 
 #. Author of the plugin
-#: autocomplete-virtual-orders.php
+#: autocomplete-virtual-orders.php:10
 msgid "Paul Faulkner"
 msgstr "Paul Faulkner"
 
+#. Author URI of the plugin
+#: autocomplete-virtual-orders.php:11
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#. translators: %s is the plugin name
+#: includes/class-plugin.php:85
+#, php-format
+msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
+msgstr "%s requiere WooCommerce. Instala y activa WooCommerce para poder utilizarlo."
+
 #. translators: Order note added when WooCommerce moves an order to its Completed status. %s is the plugin name, not translated.
-#: includes/class-plugin.php:124
+#: includes/class-plugin.php:158
 #, php-format
 msgid "%s: order completed automatically (all items are virtual — nothing to ship)."
 msgstr "%s: pedido completado automáticamente (todos los artículos son virtuales; no hay nada que enviar)."
-
-#. Plugin URI of the plugin
-#: autocomplete-virtual-orders.php
-msgid "https://headwall-hosting.com/plugins/autocomplete-virtual-orders/"
-msgstr "https://headwall-hosting.com/plugins/autocomplete-virtual-orders/"
-
-#. Author URI of the plugin
-#: autocomplete-virtual-orders.php
-msgid "https://headwall-hosting.com/a-web-guys-blog/"
-msgstr "https://headwall-hosting.com/a-web-guys-blog/"
