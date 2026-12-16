@@ -3,54 +3,27 @@
 [![Version](https://img.shields.io/github/v/release/headwalluk/autocomplete-virtual-orders?label=version&color=blue)](https://github.com/headwalluk/autocomplete-virtual-orders/releases/latest)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-purple.svg)](https://www.php.net/)
 [![WordPress](https://img.shields.io/badge/WordPress-6.7+-21759B.svg)](https://wordpress.org/)
-[![WooCommerce](https://img.shields.io/badge/WooCommerce-9.0+-96588A.svg)](https://woocommerce.com/)
 [![License](https://img.shields.io/badge/license-GPL--2.0+-green.svg)](LICENSE)
-[![Coding Standards](https://img.shields.io/badge/WordPress-Coding%20Standards-blue.svg)](https://github.com/WordPress/WordPress-Coding-Standards)
 
-Automatically completes WooCommerce orders that contain only virtual items (nothing to ship) when they reach Processing.
+Autocomplete Virtual Orders completes a WooCommerce order as soon as it reaches Processing, if everything in it is virtual and there is nothing to ship. WooCommerce only does this for products that are virtual *and* downloadable, so bookings, services, donations and admissions otherwise sit in Processing until someone completes them by hand. An order with any physical item is left alone.
 
-WooCommerce core only auto-completes orders that are virtual *and* downloadable, so bookings, services, donations, admissions and other non-downloadable virtual products otherwise sit in Processing until someone completes them by hand.
-
-**Who it's for:** store owners selling services, bookings or donations who are tired of completing orders by hand, and developers who want a small, dependency-free, filter-driven building block rather than an order-automation suite.
-
-## What it does
-
-- Completes an order the moment it reaches Processing, if every item is virtual
-- Leaves any order with a physical item untouched
-- Records an order note on every order it completes
-- Zero configuration — works the moment it's activated
-- HPOS (High-Performance Order Storage) compatible
-- Customisable in code: four filters and an action, no settings page
-- Self-updating from GitHub releases
-- No telemetry, no phone-home, no upsells
-
-## Install
-
-1. Download `autocomplete-virtual-orders.zip` from the [latest release](https://github.com/headwalluk/autocomplete-virtual-orders/releases/latest)
-2. WordPress admin → Plugins → Add New → Upload Plugin → choose the zip → Install Now → Activate
-
-After install, the plugin receives future updates automatically via the bundled GitHub updater.
-
-### Requirements
-
-- WordPress 6.7 or later
-- WooCommerce 9.0 or later
-- PHP 8.2 or later
+It is for store owners who are tired of completing those orders themselves, and for developers who want a small building block rather than an order-automation suite. There is nothing to configure: it works once activated, and filters change its behaviour in code.
 
 ## Documentation
 
-Full user and developer documentation lives in [`docs/`](docs/):
+### Store owners
 
-- [Installation](docs/installation.md)
-- [How it works](docs/how-it-works.md)
-- [Troubleshooting](docs/troubleshooting.md)
-- [Hooks and filters](docs/developers/hooks-and-filters.md) *(for developers)*
-- [Extending Autocomplete Virtual Orders](docs/developers/extending.md) *(for developers)*
+- [Installation](docs/installation.md): requirements, installing, checking it works, updating and uninstalling
+- [How it works](docs/how-it-works.md): which orders are completed, which are left alone and why; privacy
+- [Troubleshooting](docs/troubleshooting.md): when an order doesn't do what you expected
 
-## Security disclosures
+### Developers
 
-See [SECURITY.md](SECURITY.md) for the responsible-disclosure process.
+- [Hooks and filters](docs/developers/hooks-and-filters.md): the public extension surface
+- [Extending Autocomplete Virtual Orders](docs/developers/extending.md): practical recipes
+- [Changelog](CHANGELOG.md): every release
+- [Security policy](SECURITY.md): how to report a vulnerability
 
-## License
+## Licence
 
 GPL v2 or later. See [LICENSE](LICENSE).

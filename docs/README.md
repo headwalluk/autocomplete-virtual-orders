@@ -1,18 +1,16 @@
-# Autocomplete Virtual Orders — Documentation
+# Autocomplete Virtual Orders: documentation
 
-Automatically completes WooCommerce orders that contain only virtual items (nothing to ship) when they reach Processing.
+Completes WooCommerce orders that contain only virtual items (nothing to ship) when they reach Processing.
 
-## For store owners
+## Store owners
 
-- [Installation](installation.md) — Requirements, installing, checking it works, updating and uninstalling
-- [How it works](how-it-works.md) — Which orders are completed, which are left alone, and why
-- [Troubleshooting](troubleshooting.md) — When an order doesn't do what you expected
+- [Installation](installation.md): requirements, installing, checking it works, updating and uninstalling
+- [How it works](how-it-works.md): which orders are completed, which are left alone and why; privacy
+- [Troubleshooting](troubleshooting.md): when an order doesn't do what you expected
 
-## For developers
+## Developers
 
-- [Hooks and filters](developers/hooks-and-filters.md) — The public extension surface
-- [Extending Autocomplete Virtual Orders](developers/extending.md) — Practical recipes
-
-## Need to escalate?
-
-- Found a security issue? See [`SECURITY.md`](../SECURITY.md) for the responsible-disclosure process
+- [Hooks and filters](developers/hooks-and-filters.md): the public extension surface
+- [Extending Autocomplete Virtual Orders](developers/extending.md): practical recipes
+- [Changelog](../CHANGELOG.md): every release
+- [Security policy](../SECURITY.md): how to report a vulnerability
