@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update offers now carry the release's own WordPress and PHP requirements, and a background auto-update to a release the site can't run is refused.
 - The updater no longer logs a version mismatch straight after updating the plugin. Introduced in 1.1.0.
 
+### Added
+
+- An admin notice when WooCommerce isn't active.
+
 ### Changed
 
 - Update checks no longer send the site's URL to GitHub. They now also read the released plugin file from `raw.githubusercontent.com`, for its requirements. WordPress still sends the URL when it downloads an update.

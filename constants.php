@@ -29,7 +29,7 @@ const DEF_TARGET_STATUS = 'completed';
 const HOOK_TRIGGER = 'woocommerce_order_status_processing';
 
 /**
- * Plugin name, used untranslated as the order-note prefix.
+ * Plugin name, used untranslated in the order note and the admin notice.
  *
  * @since 1.1.0
  */

@@ -27,7 +27,7 @@ WooCommerce **High-Performance Order Storage (HPOS)** is fully supported.
 2. Upload the `autocomplete-virtual-orders` folder into `wp-content/plugins/` on your server.
 3. In WordPress admin, go to **Plugins** and click **Activate** next to *Autocomplete Virtual Orders*.
 
-WooCommerce must be installed and active first. The plugin lists it as a required plugin, so WordPress won't let you activate it otherwise.
+WooCommerce must be installed and active first. The plugin lists it as a required plugin, so WordPress won't let you activate it otherwise. If WooCommerce is later removed, the plugin does nothing and shows administrators a notice.
 
 ## Checking it works
 

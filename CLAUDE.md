@@ -30,6 +30,10 @@ Does one thing: no settings page, no stored options, no telemetry. Every decisio
 
 ## Behaviour
 
+`Plugin::run()` registers the textdomain and the WooCommerce compatibility declaration, then
+`Plugin::boot()` on `plugins_loaded` hooks the trigger. Without WooCommerce, `boot()` registers
+only an admin notice.
+
 `Plugin::maybe_complete_virtual_order()` on `HOOK_TRIGGER` (`woocommerce_order_status_processing`),
 which fires on any entry into Processing:
 

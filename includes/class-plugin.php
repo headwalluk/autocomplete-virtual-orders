@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * Plugin class.
  *
- * Registers the single hook in run() and implements the auto-complete logic.
+ * Registers the hooks in run() and boot(), and implements the auto-complete logic.
  *
  * @since 1.0.0
  */
@@ -30,7 +30,7 @@ class Plugin {
 	 * @since 1.2.0
 	 * @var ?Plugin
 	 */
-	private static $instance = null;
+	private static ?Plugin $instance = null;
 
 	/**
 	 * Get single instance of the class.
@@ -47,14 +47,47 @@ class Plugin {
 	}
 
 	/**
-	 * Register WordPress/WooCommerce hooks.
+	 * Register the hooks that don't need WooCommerce, and boot the rest on plugins_loaded.
 	 *
 	 * @since 1.0.0
 	 */
 	public function run(): void {
-		add_action( HOOK_TRIGGER, array( $this, 'maybe_complete_virtual_order' ), 10, 2 );
-		add_action( 'before_woocommerce_init', array( $this, 'declare_woocommerce_compatibility' ) );
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+		add_action( 'before_woocommerce_init', array( $this, 'declare_woocommerce_compatibility' ) );
+		add_action( 'plugins_loaded', array( $this, 'boot' ) );
+	}
+
+	/**
+	 * Register the order hook, or only an admin notice when WooCommerce isn't active.
+	 *
+	 * @since 1.3.0
+	 */
+	public function boot(): void {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action( 'admin_notices', array( $this, 'render_woocommerce_missing_notice' ) );
+		} else {
+			add_action( HOOK_TRIGGER, array( $this, 'maybe_complete_virtual_order' ), 10, 2 );
+		}
+	}
+
+	/**
+	 * Tell administrators that WooCommerce is missing.
+	 *
+	 * @since 1.3.0
+	 */
+	public function render_woocommerce_missing_notice(): void {
+		if ( current_user_can( 'activate_plugins' ) ) {
+			printf(
+				'<div class="notice notice-error"><p>%s</p></div>',
+				esc_html(
+					sprintf(
+						/* translators: %s is the plugin name */
+						__( '%s needs WooCommerce. Install and activate WooCommerce to use it.', 'autocomplete-virtual-orders' ),
+						PLUGIN_NAME
+					)
+				)
+			);
+		}
 	}
 
 	/**
