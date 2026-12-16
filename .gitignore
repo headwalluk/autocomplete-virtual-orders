@@ -8,14 +8,38 @@ Thumbs.db
 *.sublime-project
 *.sublime-workspace
 
-# Claude Code local settings
-.claude/
+# Claude Code per-machine settings
+.claude/settings.local.json
+
+# Node modules
+node_modules/
+
+# Composer
+vendor/
+composer.lock
 
 # Build output
 build/
 /*.zip
+*.map
 
-# Private development notes. Never published: may contain client names, site
-# URLs and unredacted diagnostics. Backed up with the dev site, and blocked
-# from remote access by dev-notes/.htaccess.
+# WordPress
+wp-config.php
+
+# Private development notes. Never published: may contain fleet measurements,
+# client site names and unredacted diagnostics. Backed up with the dev site,
+# and blocked from remote access by dev-notes/.htaccess.
 dev-notes/
+
+# Local working copies of the HISP project pages
+.hisp/
+
+# External code-analysis results, written by OpenAI Codex. Never published: a report
+# may describe an unfixed vulnerability. Blocked by code-analysis/.htaccess.
+code-analysis/
+
+# Emacs: Projectile project marker, backup, lock and auto-save files
+.projectile
+*~
+.#*
+\#*#
