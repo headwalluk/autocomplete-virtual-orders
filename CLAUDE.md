@@ -42,7 +42,9 @@ so completing there sends the emails in the wrong order.
 `Plugin::maybe_complete_virtual_order()` then:
 
 1. Resolve the order: a `WC_Order` passed by WooCommerce, else a numeric ID through
-   `wc_get_order()`. Anything else is ignored
+   `wc_get_order()`. Anything else is ignored. Steps 2 to 4 and their filters use a fresh copy from
+   `get_stored_order()`, because other callbacks may have saved changes through their own object;
+   the update itself uses the object WooCommerce passed
 2. `order_is_all_virtual()`: true only if there is at least one line item and every item's
    product is a `WC_Product` passing `is_virtual()`; then `acvo_order_is_all_virtual`
 3. `acvo_should_autocomplete_order` makes the final decision
@@ -50,7 +52,8 @@ so completing there sends the emails in the wrong order.
    non-string or unregistered status. `WC_Order::set_status()` silently swaps an unknown status
    for `pending`, which would send a paid order back to Pending payment
 5. `is_in_processing()` must pass before step 2 and again here, in memory and as stored: another
-   callback, or one on the filters above, may have moved the order
+   callback, or one on the filters above, may have moved the order. Statuses are read with
+   `get_status( 'edit' )`, which skips the `woocommerce_order_get_status` filter
 6. `complete_order()`: `update_status()` with the order note, then `acvo_order_autocompleted` only
    if the order is stored with the target status, else `log_error()`. `update_status()` returns
    true on a failed save before WooCommerce 11.2.2, so the stored status is always re-read
@@ -92,7 +95,7 @@ docblocks.
 These paths change the status of paid orders, which sends the customer's completion email:
 
 - `Plugin::handle_status_change()`, `maybe_complete_virtual_order()`, `complete_order()`,
-  `is_in_processing()`, `get_stored_status()`, `order_is_all_virtual()` and `get_target_status()`
+  `is_in_processing()`, `get_stored_status()`, `get_stored_order()`, `order_is_all_virtual()` and `get_target_status()`
 
 ## Testing
 

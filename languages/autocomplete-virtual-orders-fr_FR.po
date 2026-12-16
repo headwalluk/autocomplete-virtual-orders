@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-16T21:12:01+00:00\n"
+"PO-Revision-Date: 2026-12-16T21:20:05+00:00\n"
 "POT-Creation-Date: 2026-09-25T05:40:34+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Autocomplete Virtual Orders 1.1.0\n"
@@ -46,7 +46,7 @@ msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
 msgstr "%s nécessite WooCommerce. Installez et activez WooCommerce pour pouvoir l'utiliser."
 
 #. translators: Order note added when WooCommerce moves an order to its Completed status. %s is the plugin name, not translated.
-#: includes/class-plugin.php:190
+#: includes/class-plugin.php:193
 #, php-format
 msgid "%s: order completed automatically (all items are virtual — nothing to ship)."
 msgstr "%s : commande terminée automatiquement (tous les articles sont virtuels — rien à expédier)."

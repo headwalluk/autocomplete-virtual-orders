@@ -16,9 +16,9 @@ Each time an order moves into **Processing**, from any previous status, the plug
 
    > *Autocomplete Virtual Orders: order completed automatically (all items are virtual — nothing to ship).*
 
-The plugin waits until WooCommerce has finished moving the order into Processing, then checks that it is still there. If something else has moved it on in the meantime, such as a fraud check putting it on hold, the plugin leaves it alone.
+The plugin waits until WooCommerce has finished moving the order into Processing, then checks the order as it is saved at that point. If something else has moved it on in the meantime, such as a fraud check putting it on hold, or has added a physical item, the plugin leaves it alone.
 
-Completing the order sends WooCommerce's usual **Completed order** email to the customer, exactly as if you had completed it by hand. It comes after the **Processing order** email. If you only want customers to get one of them, turn the other off in **WooCommerce → Settings → Emails**; that applies to all orders.
+Completing the order sends WooCommerce's usual **Completed order** email to the customer, exactly as if you had completed it by hand. It comes after the **Processing order** email, unless your store uses WooCommerce's deferred emails: those are sent as separate background jobs, so they can arrive in either order. If you only want customers to get one of them, turn the other off in **WooCommerce → Settings → Emails**; that applies to all orders.
 
 ## Examples
 

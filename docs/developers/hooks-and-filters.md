@@ -19,6 +19,8 @@ The plugin runs last on `woocommerce_order_status_changed`, when the new status 
 3. If yes, **`acvo_target_status`** picks the destination. If the order is already in that status, or a callback has moved it out of Processing, nothing happens.
 4. The status changes, with an order note, and **`acvo_order_autocompleted`** fires.
 
+The three filters receive a copy of the order freshly loaded from the database, so they see changes other code has just saved. The action receives the order object WooCommerce is working with.
+
 ## Filters
 
 ### `acvo_order_is_all_virtual`

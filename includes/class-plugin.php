@@ -147,8 +147,11 @@ class Plugin {
 			$order = null;
 		}
 
-		if ( $order instanceof WC_Order && $this->is_in_processing( $order ) ) {
-			$should_complete = $this->order_is_all_virtual( $order );
+		// Decide from a fresh copy: other callbacks may have changed the order through their own object.
+		$stored_order = $order instanceof WC_Order ? $this->get_stored_order( $order ) : null;
+
+		if ( null !== $stored_order && $this->is_in_processing( $order ) ) {
+			$should_complete = $this->order_is_all_virtual( $stored_order );
 
 			/**
 			 * Filter whether an order should be auto-completed.
@@ -159,15 +162,15 @@ class Plugin {
 			 * @since 1.0.0
 			 *
 			 * @param bool     $should_complete Whether the order should be completed.
-			 * @param WC_Order $order           The order being evaluated.
+			 * @param WC_Order $stored_order    The order being evaluated, freshly loaded.
 			 */
-			$should_complete = (bool) filter_var( apply_filters( 'acvo_should_autocomplete_order', $should_complete, $order ), FILTER_VALIDATE_BOOLEAN );
+			$should_complete = (bool) filter_var( apply_filters( 'acvo_should_autocomplete_order', $should_complete, $stored_order ), FILTER_VALIDATE_BOOLEAN );
 
 			if ( $should_complete ) {
-				$target_status = $this->get_target_status( $order );
+				$target_status = $this->get_target_status( $stored_order );
 
 				// Checked again because a filter callback can change the order's status.
-				if ( ! $order->has_status( $target_status ) && $this->is_in_processing( $order ) ) {
+				if ( SOURCE_STATUS !== $target_status && $this->is_in_processing( $order ) ) {
 					$this->complete_order( $order, $target_status );
 				}
 			}
@@ -225,12 +228,12 @@ class Plugin {
 	 * @return bool
 	 */
 	private function is_in_processing( WC_Order $order ): bool {
-		// Another callback may have changed the stored order through its own object.
-		return $order->has_status( SOURCE_STATUS ) && SOURCE_STATUS === $this->get_stored_status( $order );
+		// 'edit' skips the woocommerce_order_get_status filter.
+		return SOURCE_STATUS === $order->get_status( 'edit' ) && SOURCE_STATUS === $this->get_stored_status( $order );
 	}
 
 	/**
-	 * Read an order's status afresh, not from the object in memory.
+	 * Read an order's stored status, unfiltered.
 	 *
 	 * @since 1.3.0
 	 *
@@ -238,9 +241,23 @@ class Plugin {
 	 * @return string Bare status slug, or '' if the order no longer exists.
 	 */
 	private function get_stored_status( WC_Order $order ): string {
+		$stored_order = $this->get_stored_order( $order );
+
+		return null === $stored_order ? '' : $stored_order->get_status( 'edit' );
+	}
+
+	/**
+	 * Load a fresh copy of an order, leaving the object in memory alone.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param WC_Order $order The order to look up.
+	 * @return ?WC_Order The stored order, or null if it no longer exists.
+	 */
+	private function get_stored_order( WC_Order $order ): ?WC_Order {
 		$stored_order = wc_get_order( $order->get_id() );
 
-		return $stored_order instanceof WC_Order ? $stored_order->get_status() : '';
+		return $stored_order instanceof WC_Order ? $stored_order : null;
 	}
 
 	/**
