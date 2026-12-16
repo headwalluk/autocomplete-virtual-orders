@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Update checks no longer send the site's URL to GitHub. They now also read the released plugin file from `raw.githubusercontent.com`, for its requirements. WordPress still sends the URL when it downloads an update.
+- The release workflow pins third-party actions to commit SHAs, accepts only `vX.Y.Z` tags and fails if a zip is missing.
 
 ## [1.2.0] - 2026-11-12
 
