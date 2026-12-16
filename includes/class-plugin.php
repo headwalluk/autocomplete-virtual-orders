@@ -66,7 +66,8 @@ class Plugin {
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			add_action( 'admin_notices', array( $this, 'render_woocommerce_missing_notice' ) );
 		} else {
-			add_action( HOOK_TRIGGER, array( $this, 'maybe_complete_virtual_order' ), 10, 2 );
+			// Last, so other callbacks see the order enter Processing before it is completed.
+			add_action( HOOK_TRIGGER, array( $this, 'handle_status_change' ), PHP_INT_MAX, 4 );
 		}
 	}
 
@@ -114,7 +115,23 @@ class Plugin {
 	}
 
 	/**
-	 * Complete an order if it contains only virtual items.
+	 * Check an order that has just entered Processing.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param mixed $order_id    WooCommerce order ID.
+	 * @param mixed $from_status Bare slug of the status the order left.
+	 * @param mixed $to_status   Bare slug of the status the order entered.
+	 * @param mixed $order       The order object passed by WooCommerce, or null.
+	 */
+	public function handle_status_change( mixed $order_id, mixed $from_status = null, mixed $to_status = null, mixed $order = null ): void {
+		if ( SOURCE_STATUS === $to_status ) {
+			$this->maybe_complete_virtual_order( $order_id, $order );
+		}
+	}
+
+	/**
+	 * Complete an order if it is in Processing and contains only virtual items.
 	 *
 	 * @since 1.0.0
 	 *
@@ -130,7 +147,7 @@ class Plugin {
 			$order = null;
 		}
 
-		if ( $order instanceof WC_Order ) {
+		if ( $order instanceof WC_Order && $this->is_in_processing( $order ) ) {
 			$should_complete = $this->order_is_all_virtual( $order );
 
 			/**
@@ -149,53 +166,81 @@ class Plugin {
 			if ( $should_complete ) {
 				$target_status = $this->get_target_status( $order );
 
-				if ( ! $order->has_status( $target_status ) ) {
-					$previous_status = $order->get_status();
-					$is_updated      = $order->update_status(
-						$target_status,
-						sprintf(
-							/* translators: Order note added when WooCommerce moves an order to its Completed status. %s is the plugin name, not translated. */
-							__( '%s: order completed automatically (all items are virtual — nothing to ship).', 'autocomplete-virtual-orders' ),
-							PLUGIN_NAME
-						)
-					);
-
-					// Before 11.2.2, update_status() returns true even when the save failed.
-					if ( $is_updated && $this->has_left_status( $order->get_id(), $previous_status ) ) {
-						/**
-						 * Fires after an order has been auto-completed by this plugin.
-						 *
-						 * Use this to trigger custom side effects — bespoke emails,
-						 * external fulfilment notifications, logging, etc.
-						 *
-						 * @since 1.0.0
-						 * @since 1.3.0 Doesn't fire when WooCommerce fails to save the status change.
-						 *
-						 * @param WC_Order $order         The order that was completed.
-						 * @param string   $target_status The status the order was moved to.
-						 */
-						do_action( 'acvo_order_autocompleted', $order, $target_status );
-					} else {
-						log_error( sprintf( 'Could not move order #%d to "%s": WooCommerce failed to save the status change.', $order->get_id(), $target_status ) );
-					}
+				// Checked again because a filter callback can change the order's status.
+				if ( ! $order->has_status( $target_status ) && $this->is_in_processing( $order ) ) {
+					$this->complete_order( $order, $target_status );
 				}
 			}
 		}
 	}
 
 	/**
-	 * Check that the stored order is no longer in a status.
+	 * Move an order to its target status, and announce it once the change is stored.
 	 *
 	 * @since 1.3.0
 	 *
-	 * @param int    $order_id        Order ID.
-	 * @param string $previous_status Bare status slug the order should have left.
-	 * @return bool True if the order exists and is stored with a different status.
+	 * @param WC_Order $order         The order to move.
+	 * @param string   $target_status Bare status slug, without the `wc-` prefix.
 	 */
-	private function has_left_status( int $order_id, string $previous_status ): bool {
-		$stored_order = wc_get_order( $order_id );
+	private function complete_order( WC_Order $order, string $target_status ): void {
+		$is_updated = $order->update_status(
+			$target_status,
+			sprintf(
+				/* translators: Order note added when WooCommerce moves an order to its Completed status. %s is the plugin name, not translated. */
+				__( '%s: order completed automatically (all items are virtual — nothing to ship).', 'autocomplete-virtual-orders' ),
+				PLUGIN_NAME
+			)
+		);
 
-		return $stored_order instanceof WC_Order && ! $stored_order->has_status( $previous_status );
+		$stored_status = $this->get_stored_status( $order );
+
+		// Before WooCommerce 11.2.2, update_status() returns true even when the save failed.
+		if ( ! $is_updated || SOURCE_STATUS === $stored_status ) {
+			log_error( sprintf( 'Could not move order #%d to "%s": WooCommerce failed to save the status change.', $order->get_id(), $target_status ) );
+		} elseif ( $stored_status !== $target_status ) {
+			log_error( sprintf( 'Order #%d was moved to "%s" but is stored as "%s": other code changed its status. acvo_order_autocompleted was not fired.', $order->get_id(), $target_status, $stored_status ) );
+		} else {
+			/**
+			 * Fires after an order has been auto-completed by this plugin.
+			 *
+			 * Use this to trigger custom side effects — bespoke emails,
+			 * external fulfilment notifications, logging, etc.
+			 *
+			 * @since 1.0.0
+			 * @since 1.3.0 Fires only when the order is stored with the target status.
+			 *
+			 * @param WC_Order $order         The order that was completed.
+			 * @param string   $target_status The status the order was moved to.
+			 */
+			do_action( 'acvo_order_autocompleted', $order, $target_status );
+		}
+	}
+
+	/**
+	 * Check that an order is in Processing, both in memory and as stored.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param WC_Order $order The order to check.
+	 * @return bool
+	 */
+	private function is_in_processing( WC_Order $order ): bool {
+		// Another callback may have changed the stored order through its own object.
+		return $order->has_status( SOURCE_STATUS ) && SOURCE_STATUS === $this->get_stored_status( $order );
+	}
+
+	/**
+	 * Read an order's status afresh, not from the object in memory.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param WC_Order $order The order to look up.
+	 * @return string Bare status slug, or '' if the order no longer exists.
+	 */
+	private function get_stored_status( WC_Order $order ): string {
+		$stored_order = wc_get_order( $order->get_id() );
+
+		return $stored_order instanceof WC_Order ? $stored_order->get_status() : '';
 	}
 
 	/**

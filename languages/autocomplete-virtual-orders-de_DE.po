@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-16T20:17:38+00:00\n"
+"PO-Revision-Date: 2026-12-16T21:12:01+00:00\n"
 "POT-Creation-Date: 2026-09-25T05:40:34+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Autocomplete Virtual Orders 1.1.0\n"
@@ -40,13 +40,13 @@ msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr "https://headwall-hosting.com/a-web-guys-blog/"
 
 #. translators: %s is the plugin name
-#: includes/class-plugin.php:85
+#: includes/class-plugin.php:86
 #, php-format
 msgid "%s needs WooCommerce. Install and activate WooCommerce to use it."
 msgstr "%s benötigt WooCommerce. Installieren und aktivieren Sie WooCommerce, um es nutzen zu können."
 
 #. translators: Order note added when WooCommerce moves an order to its Completed status. %s is the plugin name, not translated.
-#: includes/class-plugin.php:158
+#: includes/class-plugin.php:190
 #, php-format
 msgid "%s: order completed automatically (all items are virtual — nothing to ship)."
 msgstr "%s: Bestellung automatisch abgeschlossen (alle Artikel sind virtuell – es gibt nichts zu versenden)."

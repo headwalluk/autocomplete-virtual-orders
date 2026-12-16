@@ -34,8 +34,12 @@ Does one thing: no settings page, no stored options, no telemetry. Every decisio
 `Plugin::boot()` on `plugins_loaded` hooks the trigger. Without WooCommerce, `boot()` registers
 only an admin notice.
 
-`Plugin::maybe_complete_virtual_order()` on `HOOK_TRIGGER` (`woocommerce_order_status_processing`),
-which fires on any entry into Processing:
+`Plugin::handle_status_change()` runs on `HOOK_TRIGGER` (`woocommerce_order_status_changed`) at
+`PHP_INT_MAX`, and passes on orders entering `SOURCE_STATUS` (Processing). Not
+`woocommerce_order_status_processing`: that fires before WooCommerce sends the Processing email,
+so completing there sends the emails in the wrong order.
+
+`Plugin::maybe_complete_virtual_order()` then:
 
 1. Resolve the order: a `WC_Order` passed by WooCommerce, else a numeric ID through
    `wc_get_order()`. Anything else is ignored
@@ -45,12 +49,13 @@ which fires on any entry into Processing:
 4. `get_target_status()` reads `acvo_target_status` and falls back to `DEF_TARGET_STATUS` for a
    non-string or unregistered status. `WC_Order::set_status()` silently swaps an unknown status
    for `pending`, which would send a paid order back to Pending payment
-5. If the order isn't already in the target status: `update_status()` with the order note, then
-   `acvo_order_autocompleted`, or `log_error()` when the change wasn't saved.
-   `update_status()` returns true on a failed save before WooCommerce 11.2.2, so
-   `has_left_status()` re-reads the order
+5. `is_in_processing()` must pass before step 2 and again here, in memory and as stored: another
+   callback, or one on the filters above, may have moved the order
+6. `complete_order()`: `update_status()` with the order note, then `acvo_order_autocompleted` only
+   if the order is stored with the target status, else `log_error()`. `update_status()` returns
+   true on a failed save before WooCommerce 11.2.2, so the stored status is always re-read
 
-No recursion: the order leaves Processing.
+No recursion: the nested status change isn't to Processing.
 
 Errors go to the WooCommerce logger under `LOG_SOURCE` (**WooCommerce → Status → Logs**), through
 `log_error()` in `functions-private.php`. WooCommerce is a hard dependency, so its log is the
@@ -61,7 +66,7 @@ durable record for order handling. The updater keeps its own `log_error()` / `lo
 | File | Purpose |
 |------|---------|
 | `autocomplete-virtual-orders.php` | Header, `ACVO_*` constants, requires, updater, `acvo_plugin_run()` |
-| `constants.php` | Target status, trigger hook, plugin name, log source, updater repo and filter, legacy cache keys |
+| `constants.php` | Source and target status, trigger hook, plugin name, log source, updater repo and filter, legacy cache keys |
 | `functions-private.php` | `get_plugin()`, `log_error()` |
 | `includes/class-plugin.php` | Hooks, the completion logic, WooCommerce compatibility, textdomain |
 | `includes/class-github-updater.php` | Copied from Quick 2FA; change only `namespace` and `@package` |
@@ -86,8 +91,8 @@ docblocks.
 
 These paths change the status of paid orders, which sends the customer's completion email:
 
-- `Plugin::maybe_complete_virtual_order()`, `order_is_all_virtual()`, `has_left_status()` and
-  `get_target_status()`
+- `Plugin::handle_status_change()`, `maybe_complete_virtual_order()`, `complete_order()`,
+  `is_in_processing()`, `get_stored_status()`, `order_is_all_virtual()` and `get_target_status()`
 
 ## Testing
 

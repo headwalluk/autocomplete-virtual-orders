@@ -12,11 +12,11 @@ The plugin has no settings and stores no options, so these hooks are the only wa
 
 ## Order of evaluation
 
-When an order enters **Processing**:
+The plugin runs last on `woocommerce_order_status_changed`, when the new status is **Processing** and the order is still in it. Firing `woocommerce_order_status_processing` yourself does not trigger it. Then:
 
 1. **`acvo_order_is_all_virtual`** — does the order have nothing to ship?
 2. **`acvo_should_autocomplete_order`** — the final yes/no, defaulting to the result of step 1.
-3. If yes, **`acvo_target_status`** picks the destination. If the order is already in that status, nothing happens.
+3. If yes, **`acvo_target_status`** picks the destination. If the order is already in that status, or a callback has moved it out of Processing, nothing happens.
 4. The status changes, with an order note, and **`acvo_order_autocompleted`** fires.
 
 ## Filters
@@ -96,7 +96,7 @@ add_filter( 'acvo_updater_enabled', '__return_false' );
 
 Fires after this plugin has changed an order's status. It does not fire for orders that were left alone, or that were already in the target status.
 
-Since 1.3.0 it also does not fire when WooCommerce fails to save the status change. The plugin writes an error to the WooCommerce log instead.
+Since 1.3.0 it fires only when the order is stored with the target status. If WooCommerce fails to save the change, or other code moves the order to a different status while it is being completed, the plugin writes an error to the WooCommerce log instead.
 
 **Parameters:**
 - `WC_Order $order` — The order that was completed

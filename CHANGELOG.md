@@ -11,9 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **`acvo_order_autocompleted` fired even when WooCommerce failed to save the status change,** so an integration could be told an order was completed while it was still in Processing. The action now fires only when the change succeeds; a failure is written to the WooCommerce log. Introduced in 1.0.0.
+- **Customers got the Completed email before the Processing one.** The plugin completed the order while WooCommerce was still announcing its move to Processing, so the emails, and the status events that integrations listen to, came out in the wrong order. The plugin now waits until that announcement has finished. Introduced in 1.0.0.
+- **A hold placed on an order as it entered Processing was overridden.** If a fraud check or other code moved the order on, for example to On hold, the plugin completed it anyway. It now completes only orders that are still in Processing. Introduced in 1.0.0.
+- **`acvo_order_autocompleted` could fire for an order that wasn't completed,** because WooCommerce failed to save the change or other code altered the status. The action now fires only when the order is stored with the target status; otherwise an error is written to the WooCommerce log. Introduced in 1.0.0.
 - **Turning updates off with `acvo_updater_enabled` left an update that had already been offered in place,** so WordPress could still auto-install it. The offer is now withdrawn.
 - Update offers now carry the release's own WordPress and PHP requirements, and a background auto-update to a release the site can't run is refused.
+- "View details" on the Plugins screen was blank for a release with no release notes. Introduced in 1.0.0.
 - The updater no longer logs a version mismatch straight after updating the plugin. Introduced in 1.1.0.
 
 ### Added
@@ -22,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The plugin now runs on `woocommerce_order_status_changed` instead of `woocommerce_order_status_processing`. Real status changes fire both. Code that fires `woocommerce_order_status_processing` by hand, without changing the order's status, no longer triggers the plugin.
 - Update checks no longer send the site's URL to GitHub. They now also read the released plugin file from `raw.githubusercontent.com`, for its requirements. WordPress still sends the URL when it downloads an update.
 - The release workflow pins third-party actions to commit SHAs, accepts only `vX.Y.Z` tags and fails if a zip is missing.
 

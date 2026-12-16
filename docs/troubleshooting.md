@@ -9,11 +9,14 @@ Work through these in order:
 3. **Is every product ticked Virtual?** Open each product in the order and check the **Virtual** box in the product data panel. For a variable product, it is the variation's **Virtual** box that counts.
 4. **Does every line item still have a product?** If a product was deleted after the order was placed, the plugin can't tell whether it was virtual, so it leaves the order alone.
 5. **Is custom code overriding the decision?** Search your theme and plugins for `acvo_should_autocomplete_order` and `acvo_order_is_all_virtual`.
-6. **Did WooCommerce fail to save the order?** Check **WooCommerce → Status → Logs** for a "Could not move order" error from the `autocomplete-virtual-orders` source. WooCommerce logs the cause separately and adds a note to the order.
+6. **Did something else move the order first?** If another plugin puts the order on hold as it enters Processing, it stays on hold. The order notes show each status change.
+7. **Did WooCommerce fail to save the order?** Check **WooCommerce → Status → Logs** for a "Could not move order" error from the `autocomplete-virtual-orders` source. WooCommerce logs the cause separately and adds a note to the order.
 
 ## An order was moved to a status I didn't expect
 
 The destination can be changed with the `acvo_target_status` filter. If a filter returns a status that isn't registered with WooCommerce, the plugin uses **Completed** instead and logs an error. Check **WooCommerce → Status → Logs** for entries from the `autocomplete-virtual-orders` source.
+
+An error saying the order "is stored as" another status means other code changed the status while the plugin was completing the order.
 
 ## An order with a physical item was completed
 

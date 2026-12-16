@@ -21,12 +21,19 @@ defined( 'ABSPATH' ) || die();
 const DEF_TARGET_STATUS = 'completed';
 
 /**
+ * Status an order must be in to be completed. Bare slug, without the `wc-` prefix.
+ *
+ * @since 1.3.0
+ */
+const SOURCE_STATUS = 'processing';
+
+/**
  * The WooCommerce action that triggers the check.
  *
- * Fires whenever an order enters the Processing status, regardless of the
- * previous status.
+ * Fires on every status change, after the actions that send WooCommerce's
+ * emails for that change.
  */
-const HOOK_TRIGGER = 'woocommerce_order_status_processing';
+const HOOK_TRIGGER = 'woocommerce_order_status_changed';
 
 /**
  * Plugin name, used untranslated in the order note and the admin notice.
