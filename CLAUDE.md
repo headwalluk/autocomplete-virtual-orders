@@ -5,6 +5,12 @@ Repository: public
 Follows the **headwall-wp-plugin** skill. Load it before working on this plugin; this file holds
 only what is specific to Autocomplete Virtual Orders.
 
+## Project tracking
+
+This repo is tracked in HISP Projects, project 47. Use the `hisp-projects` skill: read the
+bundle at the start of a session, keep items ticked as work lands, and edit planning pages in
+HISP rather than in files. `dev-notes/` holds only the test harness and the archived notes.
+
 ## Project Overview
 
 When an order enters **Processing**, the plugin checks whether it has anything physical to ship.
@@ -101,8 +107,8 @@ Follow the skill's `release.md` (public). The updater's repository is `UPDATER_G
 
 `dev-notes/` (private, untracked):
 
-- `dev-notes/00-project-tracker.md`: milestones, requirements, open questions
 - `dev-notes/testing/`: the harness
+- `dev-notes/archive/`: the tracker from before HISP; don't update it
 
 <!-- wp-translate:begin v=1.2.0 hash=d002c0d20c378973956462c0f9c3d6054f258c9fae52add470531221654343f3 -->
 ## Translating this plugin (wp-translate conventions)
