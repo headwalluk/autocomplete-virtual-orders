@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **`acvo_order_autocompleted` fired even when WooCommerce failed to save the status change,** so an integration could be told an order was completed while it was still in Processing. The action now fires only when the change succeeds; a failure is written to the WooCommerce log. Introduced in 1.0.0.
+- **Turning updates off with `acvo_updater_enabled` left an update that had already been offered in place,** so WordPress could still auto-install it. The offer is now withdrawn.
+- Update offers now carry the release's own WordPress and PHP requirements, and a background auto-update to a release the site can't run is refused.
+- The updater no longer logs a version mismatch straight after updating the plugin. Introduced in 1.1.0.
+
+### Changed
+
+- Update checks no longer send the site's URL to GitHub. They now also read the released plugin file from `raw.githubusercontent.com`, for its requirements. WordPress still sends the URL when it downloads an update.
 
 ## [1.2.0] - 2026-11-12
 

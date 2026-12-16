@@ -38,7 +38,12 @@ Completing the order sends WooCommerce's usual **Completed order** email to the 
 
 The plugin stores no personal data and no settings. When it completes an order, it adds an order note saying so.
 
-To check for updates, it asks `api.github.com` for the latest release, at most every 12 hours. Like every request WordPress makes, that request carries your site's address in its user agent; it sends nothing about your orders or customers.
+Nothing about your orders or customers is sent to an external service. The plugin's only outbound requests go to GitHub:
+
+- **Checking for updates:** the latest release from `api.github.com`, and that release's `autocomplete-virtual-orders.php` from `raw.githubusercontent.com` for its PHP and WordPress requirements. The result is kept for 12 hours, or one hour after a failure. Both requests send a plain `WordPress` user agent, so GitHub sees only the server's IP address
+- **Installing an update:** WordPress downloads the zip from `github.com` itself, with its usual user agent, which includes your site's URL
+
+Turn updates off with the `acvo_updater_enabled` [filter](developers/hooks-and-filters.md#acvo_updater_enabled).
 
 ## Changing the behaviour
 

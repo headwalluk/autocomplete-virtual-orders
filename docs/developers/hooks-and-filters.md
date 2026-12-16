@@ -79,7 +79,7 @@ add_filter( 'acvo_target_status', function ( $status, $order ) {
 
 ### `acvo_updater_enabled`
 
-Filter whether the in-plugin GitHub updater checks for new releases.
+Filter whether the in-plugin GitHub updater checks for new releases. Returning `false` also hides an update that WordPress has already been offered, so it can't be auto-installed.
 
 **Parameters:**
 - `bool $enabled` — Default `true`
